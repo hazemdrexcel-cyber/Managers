@@ -34,13 +34,14 @@ header p{opacity:.8;font-size:14px;margin-top:2px}
 .legend{display:flex;gap:12px;font-size:12px;color:var(--muted);align-items:center}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px;vertical-align:middle}
 
-.stage{overflow:auto;padding:30px 24px 60px}
+.stage{overflow:auto;padding:34px 12px 60px}
 .chart{width:max-content;margin:0 auto;transform-origin:top center}
 .root{display:flex;justify-content:center}
-.rootcard{background:var(--navy);color:#fff;border-radius:16px;padding:14px 34px;text-align:center;box-shadow:0 8px 24px rgba(15,42,74,.25);border-bottom:4px solid var(--gold)}
-.rootcard h2{font-size:19px;font-weight:800}
-.rootcard small{opacity:.8;font-size:13px}
-.vline{width:2px;height:26px;background:var(--line);margin:0 auto}
+.rootcard{background:linear-gradient(135deg,#0f2a4a,#24507f);color:#fff;border-radius:20px;padding:18px 44px 18px 40px;display:flex;align-items:center;gap:16px;box-shadow:0 14px 34px rgba(15,42,74,.35),0 0 0 4px #fff,0 0 0 6px var(--gold);position:relative}
+.rootcard .crown{width:58px;height:58px;border-radius:50%;background:rgba(255,216,102,.14);border:2px solid rgba(255,216,102,.55);display:grid;place-items:center;flex-shrink:0}
+.rootcard h2{font-size:26px;font-weight:800;line-height:1.3}
+.rootcard small{opacity:.85;font-size:14px}
+.vline{width:2px;height:34px;background:var(--line);margin:0 auto}
 .branches{display:flex;gap:18px;align-items:flex-start;position:relative;padding-top:26px}
 .branch{position:relative;width:236px;display:flex;flex-direction:column;align-items:center}
 /* horizontal connector */
@@ -102,6 +103,28 @@ header p{opacity:.8;font-size:14px;margin-top:2px}
 .x{float:left;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 0 24px}
 
+@media (max-width:900px){
+  header{padding:18px 16px 20px}
+  header h1{font-size:21px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{min-width:0;padding:8px 12px}
+  .kpi b{font-size:20px}
+  .toolbar{position:static;padding:12px 16px}
+  .toolbar input{width:100%}
+  .legend,.zb{display:none}
+  .stage{padding:22px 14px 40px;overflow:visible}
+  .chart{width:100%;zoom:1!important}
+  .rootcard{padding:14px 20px;gap:12px}
+  .rootcard h2{font-size:21px}
+  .rootcard .crown{width:46px;height:46px}
+  .branches{flex-direction:column;align-items:stretch;gap:30px;padding-top:0;margin-top:0}
+  .branch{width:100%}
+  .branch::before{display:none}
+  .branch::after{top:-30px;height:30px}
+  .branch:first-child::after{display:none}
+  .nat{padding:12px 16px}
+  .dn{justify-content:flex-start}
+}
 @media print{
   @page{size:A3 landscape;margin:8mm}
   .toolbar,.modal{display:none!important}
@@ -135,15 +158,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 0 24px}
     <option value="join">ترتيب: الأقدم في الشركة</option>
     <option value="name">ترتيب: الاسم</option>
   </select>
-  <button class="btn" onclick="zoom(-.1)">－</button>
-  <button class="btn" onclick="fit()">ملاءمة الشاشة</button>
-  <button class="btn" onclick="zoom(.1)">＋</button>
+  <button class="btn zb" onclick="zoom(-.1)">－</button>
+  <button class="btn zb" onclick="fit()">ملاءمة الشاشة</button>
+  <button class="btn zb" onclick="zoom(.1)">＋</button>
   <button class="btn" onclick="window.print()">طباعة</button>
 </div>
 
 <div class="stage" id="stage">
   <div class="chart" id="chart">
-    <div class="root"><div class="rootcard"><h2>مدراء الشركة</h2><small id="rootsub"></small></div></div>
+    <div class="root"><div class="rootcard">
+      <div class="crown"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M3 18h18l1-11-5.5 4L12 4 7.5 11 2 7z" fill="#ffd866"/><rect x="3" y="19.2" width="18" height="2.2" rx="1" fill="#ffd866"/></svg></div>
+      <div><h2>مدراء الشركة</h2><small id="rootsub"></small></div>
+    </div></div>
     <div class="vline"></div>
     <div class="branches" id="branches"></div>
   </div>
@@ -273,7 +299,8 @@ function apply(){ chart.style.zoom = scale; }
 function zoom(s){ scale = Math.max(.35, Math.min(1.6, +(scale+s).toFixed(2))); apply(); }
 function fit(){
   chart.style.zoom = 1;
-  const w = document.getElementById('stage').clientWidth - 48;
+  if(window.innerWidth<=900){ scale=1; return; }
+  const w = document.getElementById('stage').clientWidth - 24;
   scale = Math.min(1, w / chart.scrollWidth); apply();
 }
 document.getElementById('q').oninput = render;
@@ -281,6 +308,7 @@ document.getElementById('sort').onchange = render;
 document.addEventListener('keydown',e=>{ if(e.key==="Escape") document.getElementById('modal').classList.remove('on'); });
 render();
 window.addEventListener('load', fit);
+window.addEventListener('resize', fit);
 </script>
 </body>
 </html>
