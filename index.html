@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الهيكل التنظيمي للمدراء حسب الجنسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f9; --ink:#14213d; --muted:#64708a; --line:#c7cfdd; --card:#fff;
+  --navy:#0f2a4a; --gold:#c9a227;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+header{background:linear-gradient(135deg,#0f2a4a,#1d4470);color:#fff;padding:22px 32px 26px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -80px -120px auto;width:320px;height:320px;border-radius:50%;background:rgba(201,162,39,.12)}
+header h1{font-size:26px;font-weight:800}
+header p{opacity:.8;font-size:14px;margin-top:2px}
+.kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 18px;min-width:150px}
+.kpi b{display:block;font-size:24px;font-weight:800;color:#ffd866;line-height:1.3}
+.kpi span{font-size:12.5px;opacity:.85}
+
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 32px;background:#fff;border-bottom:1px solid #e3e7ef;position:sticky;top:0;z-index:20}
+.toolbar input{font:inherit;padding:7px 14px;border:1px solid #d5dbe6;border-radius:20px;width:240px;outline:none}
+.toolbar input:focus{border-color:#1d4470}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;border:1px solid #d5dbe6;background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sp{flex:1}
+.btn{font:inherit;font-size:13px;border:1px solid #d5dbe6;background:#fff;border-radius:8px;padding:5px 11px;cursor:pointer}
+.btn:hover{background:#eef2f8}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px;vertical-align:middle}
+
+.stage{overflow:auto;padding:30px 24px 60px}
+.chart{width:max-content;margin:0 auto;transform-origin:top center}
+.root{display:flex;justify-content:center}
+.rootcard{background:var(--navy);color:#fff;border-radius:16px;padding:14px 34px;text-align:center;box-shadow:0 8px 24px rgba(15,42,74,.25);border-bottom:4px solid var(--gold)}
+.rootcard h2{font-size:19px;font-weight:800}
+.rootcard small{opacity:.8;font-size:13px}
+.vline{width:2px;height:26px;background:var(--line);margin:0 auto}
+.branches{display:flex;gap:18px;align-items:flex-start;position:relative;padding-top:26px}
+.branch{position:relative;width:236px;display:flex;flex-direction:column;align-items:center}
+/* horizontal connector */
+.branch::before{content:"";position:absolute;top:-26px;height:2px;background:var(--line);left:-9px;right:-9px}
+.branch:first-child::before{right:50%}
+.branch:last-child::before{left:50%}
+.branch:only-child::before{display:none}
+.branch::after{content:"";position:absolute;top:-26px;width:2px;height:26px;background:var(--line);left:50%;margin-left:-1px}
+.nat{width:100%;border-radius:14px;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.nat{position:relative;overflow:hidden}
+.nat .wm{position:absolute;left:-14px;top:-8px;width:110px;height:74px;opacity:.18;transform:rotate(-12deg);pointer-events:none}
+.nat .fl{flex-shrink:0;width:52px;height:35px;border-radius:7px;padding:2px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.6);position:relative;z-index:1;transform:perspective(120px) rotateY(-10deg)}
+.nat .fl svg{width:100%;height:100%;display:block;border-radius:5px}
+.nat .nt{position:relative;z-index:1}
+.nat h3{font-size:18px}
+/*cnt*/.nat .cnt{background:rgba(255,255,255,.22);border-radius:10px;min-width:40px;height:40px;display:grid;place-items:center;font-weight:800;font-size:18px}
+.nat h3{font-size:16.5px;font-weight:800;line-height:1.25}
+.nat small{font-size:11.5px;opacity:.9}
+.dn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border-radius:12px;margin-top:10px;padding:6px 10px;box-shadow:0 2px 8px rgba(20,33,61,.07);position:relative}
+.dn::before{content:"";position:absolute;top:-10px;left:50%;width:2px;height:10px;background:var(--line)}
+.dn svg text{font-family:inherit}
+.dt{display:flex;flex-direction:column;line-height:1.2}
+.dt b{font-size:26px;font-weight:800}
+.dt span{font-size:13px;font-weight:700}
+.dt small{font-size:11px;color:var(--muted)}
+.list{width:100%;position:relative;padding-right:18px;margin-top:0}
+.list::before{content:"";position:absolute;right:8px;top:0;bottom:34px;width:2px;background:var(--line)}
+.emp{position:relative;margin-top:12px;background:var(--card);border-radius:12px;padding:10px 12px 10px;box-shadow:0 2px 8px rgba(20,33,61,.07);border-right:4px solid var(--c);cursor:pointer;transition:.15s}
+.emp:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,33,61,.13)}
+.emp::before{content:"";position:absolute;right:-14px;top:30px;width:10px;height:2px;background:var(--line)}
+.emp .t{font-size:12px;font-weight:700;color:var(--c);line-height:1.35}
+.emp .n{font-size:14px;font-weight:800;line-height:1.35;margin-top:2px}
+.emp .q{font-size:12px;color:#33405c;margin-top:5px;line-height:1.45;display:flex;gap:5px}
+.emp .q.na{color:#a0a8b8;font-style:italic}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:11px;border-radius:6px;padding:1px 7px;font-weight:700;white-space:nowrap}
+.tag.exp{background:#fff4d6;color:#8a6300}
+.tag.lvl{background:#e7eefb;color:#1d4470}
+.tag.lvl.phd{background:#f3e5ff;color:#6b21a8}
+.tag.lvl.ms{background:#dff5ec;color:#11734b}
+.tag.cert{background:#f1f3f7;color:#44506a;font-weight:600}
+.tag.ten{background:#f1f3f7;color:#64708a;font-weight:600}
+.emp.hide{display:none}
+.emp.hl{outline:2px solid var(--gold)}
+.branch.hide{display:none}
+
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:16px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.box .hd{padding:18px 22px;color:#fff;background:var(--c)}
+.box .hd small{opacity:.9}
+.box .hd h3{font-size:20px;font-weight:800}
+.box .bd{padding:16px 22px 20px}
+.row{display:flex;padding:8px 0;border-bottom:1px dashed #e3e7ef;font-size:14px}
+.row:last-child{border:0}
+.row span{width:140px;color:var(--muted);flex-shrink:0}
+.row b{font-weight:700}
+.orig{direction:ltr;text-align:left;font-size:12px;color:#64708a;background:#f6f8fb;border-radius:8px;padding:8px 10px;margin-top:10px}
+.x{float:left;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 0 24px}
+
+@media print{
+  @page{size:A3 landscape;margin:8mm}
+  .toolbar,.modal{display:none!important}
+  body{background:#fff}
+  header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nat,.emp,.tag,.rootcard,.dn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .stage{overflow:visible;padding:10px}
+  .emp{break-inside:avoid;box-shadow:none;border:1px solid #e3e7ef;border-right:4px solid var(--c)}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>الهيكل التنظيمي للمدراء حسب الجنسية</h1>
+  <p>عرض المدراء موزعين حسب الجنسية مع المؤهل الدراسي والشهادات وسنوات الخبرة</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<div class="toolbar">
+  <input id="q" placeholder="بحث بالاسم أو الوظيفة أو المؤهل...">
+  <div class="chips" id="chips"></div>
+  <div class="sp"></div>
+  <div class="legend">
+    <span><i style="background:#f3e5ff;border:1px solid #6b21a8"></i>دكتوراه</span>
+    <span><i style="background:#dff5ec;border:1px solid #11734b"></i>ماجستير</span>
+    <span><i style="background:#e7eefb;border:1px solid #1d4470"></i>بكالوريوس</span>
+    <span><i style="background:#fff4d6;border:1px solid #8a6300"></i>سنوات الخبرة</span>
+  </div>
+  <select class="btn" id="sort">
+    <option value="exp">ترتيب: الخبرة الأعلى</option>
+    <option value="join">ترتيب: الأقدم في الشركة</option>
+    <option value="name">ترتيب: الاسم</option>
+  </select>
+  <button class="btn" onclick="zoom(-.1)">－</button>
+  <button class="btn" onclick="fit()">ملاءمة الشاشة</button>
+  <button class="btn" onclick="zoom(.1)">＋</button>
+  <button class="btn" onclick="window.print()">طباعة</button>
+</div>
+
+<div class="stage" id="stage">
+  <div class="chart" id="chart">
+    <div class="root"><div class="rootcard"><h2>مدراء الشركة</h2><small id="rootsub"></small></div></div>
+    <div class="vline"></div>
+    <div class="branches" id="branches"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="box" id="box"></div>
+</div>
+
+<script>
+const DATA = [{"id": 100005, "name": "ساندلا منهار راو", "title": "مدير الحركة", "nat": "هندي", "join": "1992-01-01", "sal": 10530, "tenure": 34.9, "exp": null, "deg": "", "certs": [], "lvl": "", "orig": ""}, {"id": 100015, "name": "محمد ناصر عتيق صالح", "title": "مدير المشتريات", "nat": "يمني", "join": "2010-11-24", "sal": 18921, "tenure": 16.0, "exp": 23, "deg": "بكالوريوس هندسة مدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor's degree in civil engineering. EXP 23 YEARS -"}, {"id": 100019, "name": "وليد احمد احمد الازرق", "title": "مدير المنطقة الشرقية", "nat": "يمني", "join": "2011-05-22", "sal": 18921, "tenure": 15.5, "exp": null, "deg": "بكالوريوس علوم في الهندسة المدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science in Civil Engineering"}, {"id": 100023, "name": "جبران محمد عبدالرحمن يحي سلال", "title": "مدير قسم التسعير", "nat": "يمني", "join": "2011-12-20", "sal": 16640, "tenure": 14.9, "exp": 12, "deg": "بكالوريوس علوم في الهندسة المدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science in Civil Engineering -EXP 12 YEARS"}, {"id": 100058, "name": "يوسف محسن يوسف رزق", "title": "مدير المنطقة", "nat": "مصري", "join": "2014-05-10", "sal": 15050, "tenure": 12.6, "exp": 19, "deg": "بكالوريوس علوم في الهندسة المدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science in Civil Engineering EXP-19 YEARS"}, {"id": 100082, "name": "احمد محمد احمد القدال", "title": "مدير الورشة والصيانة الخارجية", "nat": "سوداني", "join": "2015-08-16", "sal": 14985, "tenure": 11.3, "exp": null, "deg": "", "certs": [], "lvl": "", "orig": ""}, {"id": 100142, "name": "احمد محمد عبد السلام محمد", "title": "المدير التنفيذي للشركة", "nat": "مصري", "join": "2017-05-08", "sal": 10500, "tenure": 9.6, "exp": 9, "deg": "بكالوريوس محاسبة", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s degree in Accounting EXP 9 YEARS"}, {"id": 100271, "name": "جلال القصبي احمد القصبي", "title": "مدير مشروع هيونداي", "nat": "مصري", "join": "2019-03-24", "sal": 25000, "tenure": 7.7, "exp": 21, "deg": "بكالوريوس علوم في الهندسة المدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science in Civil Engineering EXP 21YEARS-"}, {"id": 100301, "name": "محمد أسد الله حسين", "title": "مدير مشروع ويل سايد", "nat": "هندي", "join": "2019-06-18", "sal": 10875, "tenure": 7.4, "exp": 7, "deg": "بكالوريوس علوم في الهندسة المدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science in Civil Engineering EXP 7 YEARS"}, {"id": 100395, "name": "مينا وجيه عوض سعد", "title": "مدير مشروع هيونداي", "nat": "مصري", "join": "2021-07-03", "sal": 14500, "tenure": 5.4, "exp": 13, "deg": "بكالوريوس علوم في الهندسة المدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science in Civil Engineering EXP 13 YEARS"}, {"id": 100406, "name": "يعقوب يوسف عبدالفتاح خليل", "title": "المدير المالي", "nat": "أردني", "join": "2021-09-18", "sal": 30000, "tenure": 5.2, "exp": 24, "deg": "بكالوريوس محاسبة", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s degree in Accounting EXP 24 YEARS-"}, {"id": 100597, "name": "دنيش لال", "title": "مدير السيفتي", "nat": "هندي", "join": "2023-05-08", "sal": 10000, "tenure": 3.6, "exp": 21, "deg": "بكالوريوس آداب", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL -Bachelor’s of Arts Exp 21 YEARS -"}, {"id": 100608, "name": "راجيش راي", "title": "مدير السيفتي", "nat": "هندي", "join": "2023-07-10", "sal": 10000, "tenure": 3.4, "exp": 22, "deg": "بكالوريوس آداب", "certs": ["دبلوم هندسة ميكانيكية"], "lvl": "بكالوريوس", "orig": "QUAL -Diploma in Mechanical Engineering,B.A. Graduate EXP 22 YEARS-"}, {"id": 100609, "name": "مجبتي حبيب ابراهيم الهديبي", "title": "مدير الصيانة", "nat": "سعودي", "join": "2023-07-16", "sal": 12000, "tenure": 3.4, "exp": 19, "deg": "ماجستير هندسة كهربائية", "certs": ["بكالوريوس هندسة كهربائية"], "lvl": "ماجستير", "orig": "QUAL - Bachelor’s & Master’s of Science In Electrical Engineering EXP 19 YEARS"}, {"id": 100728, "name": "زهير احمد عبدالغفور جويري", "title": "مدير المشتريات والامداد", "nat": "هندي", "join": "2024-01-03", "sal": 22000, "tenure": 2.9, "exp": 23, "deg": "بكالوريوس هندسة إنشاءات", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Engineering in Constructions EXP 23 YEARS"}, {"id": 100802, "name": "محمد شابان ازاد", "title": "مدير التشغيل", "nat": "هندي", "join": "2024-07-01", "sal": 11700, "tenure": 2.4, "exp": 2, "deg": "بكالوريوس تكنولوجيا", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of  Technology EXP 2 YEARS"}, {"id": 100908, "name": "فارس عبدالله هليل العنزي", "title": "مدير مشروع تشغيل وصيانة الطرق والارصفة - ينبع", "nat": "سعودي", "join": "2024-12-22", "sal": 16005, "tenure": 1.9, "exp": 13, "deg": "ماجستير إدارة مشاريع", "certs": ["بكالوريوس هندسة كهربائية"], "lvl": "ماجستير", "orig": "QUAL - Bachelor’s  In Electrical Engineering & Master’s of Project Management EXP 13 YEARS"}, {"id": 100991, "name": "حمد سعيد علي لسلوم", "title": "مدير الشئون الادارية وتقنية المعلومات", "nat": "سعودي", "join": "2025-05-01", "sal": 40000, "tenure": 1.6, "exp": 1, "deg": "دكتوراه في الإدارة العامة", "certs": ["كلية الاقتصاد والعلوم السياسية"], "lvl": "دكتوراه", "orig": "QUAL - PhD in Public Administration, Faculty of Economics and Political Science EXP 1 YEARS"}, {"id": 100994, "name": "هشام محمد دبوان قايد سعيد", "title": "مدير الخدمات", "nat": "يمني", "join": "2025-05-07", "sal": 8000, "tenure": 1.6, "exp": 11, "deg": "بكالوريوس هندسة مدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s in Civil Engineering EXP 11 YEARS"}, {"id": 100996, "name": "سناء محمد عثمان حسن موسى", "title": "مدير السيفتي", "nat": "سوداني", "join": "2025-05-07", "sal": 10000, "tenure": 1.6, "exp": 13, "deg": "بكالوريوس علوم (مرتبة الشرف) – هندسة كيميائية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science (Honors) (Chemical Engineering) EXP 13 YEARS"}, {"id": 100997, "name": "احمد اسماعيل عبد الهادي قشيوط", "title": "مدير مشروع الأميرال مرحلة 2 - الصيانة", "nat": "مصري", "join": "2025-05-11", "sal": 27000, "tenure": 1.5, "exp": 34, "deg": "بكالوريوس علوم في الهندسة الميكانيكية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science in Mechanical Engineering EXP 34 YEARS"}, {"id": 101009, "name": "محمد يحي حميد الظاهري", "title": "مدير الموارد البشرية", "nat": "سعودي", "join": "2025-06-15", "sal": 20000, "tenure": 1.5, "exp": 17, "deg": "ماجستير إدارة العمليات والمشاريع", "certs": ["بكالوريوس علوم حاسب"], "lvl": "ماجستير", "orig": "QUAL - Bachelor’s of Science In Computers & Master’s of Science In Operations & Project Management EXP 17 YEARS"}, {"id": 101028, "name": "ابراهيم عثمان نوح صالح", "title": "مدير قسم تكنولوجيا المعلومات والسوفت وير", "nat": "سوداني", "join": "2025-07-21", "sal": 9000, "tenure": 1.4, "exp": 9, "deg": "ماجستير تكنولوجيا المعلومات", "certs": ["بكالوريوس نظم معلومات"], "lvl": "ماجستير", "orig": "QUAL -  Master’s Degree in Information Technology , Bachelor’s Degree in Information Systems EXP 9 YEARS"}, {"id": 101033, "name": "خالد محمداحمد محمد صالح", "title": "مدير التدقيق الداخلي", "nat": "سوداني", "join": "2025-08-13", "sal": 23000, "tenure": 1.3, "exp": 18, "deg": "ماجستير محاسبة ومالية", "certs": ["بكالوريوس محاسبة ومالية"], "lvl": "ماجستير", "orig": "QUAL - Bachelor’s degree in Accounting & Finance ,  Master’s degree in Accounting & Finance EXP 18 YEARS"}, {"id": 101042, "name": "احمد فاروق عبدالرزاق محمد", "title": "مدير مشاريع المباني", "nat": "مصري", "join": "2025-09-20", "sal": 17000, "tenure": 1.2, "exp": 21, "deg": "بكالوريوس هندسة مدنية", "certs": ["شهادة PMP في إدارة المشاريع"], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s Degree in Civil Engineering & Project Management (PMP) EXP 21 YEARS"}, {"id": 202218, "name": "عبدالسلام ساردار", "title": "مدير الجوده", "nat": "فلبيني", "join": "2022-02-16", "sal": 20000, "tenure": 4.8, "exp": 28, "deg": "بكالوريوس علوم في الهندسة المدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Science in Civil Engineering EXP 28 YEARS"}, {"id": 101184, "name": "محمد عثمان عبدالغفار عثمان", "title": "مدير المبيعات والتسويق", "nat": "مصري", "join": "2026-06-25", "sal": 9500, "tenure": 0.4, "exp": null, "deg": "", "certs": [], "lvl": "", "orig": ""}, {"id": 101201, "name": "ايمن شاهين عزية", "title": "مدير ادارة مشاريع الطرق", "nat": "لبناني", "join": "2026-08-23", "sal": 20000, "tenure": 0.3, "exp": 33, "deg": "بكالوريوس هندسة مدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s Degree in Civil Engineering EXP 33 YEARS"}, {"id": 101226, "name": "مشبب محمد بشير المسردي القحطاني", "title": "مدير التنسيق", "nat": "سعودي", "join": "2026-09-29", "sal": 17000, "tenure": 0.2, "exp": 13, "deg": "بكالوريوس هندسة صناعية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s degree in Industrial Engineering EXP 13 YEARS"}, {"id": 101231, "name": "عمر موسى سالم المشاعله", "title": "مدير مشروع الجافورة 9", "nat": "أردني", "join": "2026-10-04", "sal": 22000, "tenure": 0.2, "exp": null, "deg": "", "certs": [], "lvl": "", "orig": ""}, {"id": 101237, "name": "عادل محمد هاشم ال ناشي", "title": "مدير الخدمات اللوجستية للمشروع", "nat": "سعودي", "join": "2026-11-03", "sal": 8000, "tenure": 0.1, "exp": 18, "deg": "بكالوريوس إدارة أعمال", "certs": ["دبلوم تعليم عالٍ في التسويق"], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s of Business Administrations , Diploma of Higher Education(Marketing) EXP 18 YEARS"}, {"id": 100159, "name": "محمد عبدالعزيز مصطفى سالم", "title": "رئيس قسم المراجعة", "nat": "مصري", "join": "2017-12-30", "sal": 14500, "tenure": 8.9, "exp": 9, "deg": "بكالوريوس محاسبة", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s degree in Accounting EXP 9 YEARS"}, {"id": 100717, "name": "ماهر علي محمد الوصابي", "title": "رئيس حسابات", "nat": "يمني", "join": "2024-01-01", "sal": 15000, "tenure": 2.9, "exp": 24, "deg": "بكالوريوس محاسبة", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s degree in Accounting EXP 24 YEARS-"}, {"id": 101193, "name": "احمد سعيد عبدالحميد ايوب", "title": "مهندس مشروع بقيق للصرف الصحي", "nat": "مصري", "join": "2026-07-07", "sal": 5000, "tenure": 0.4, "exp": 8, "deg": "بكالوريوس هندسة مدنية", "certs": [], "lvl": "بكالوريوس", "orig": "QUAL - Bachelor’s Degree in Civil Engineering EXP 8 YEARS"}];
+const COLORS = {"سعودي":"#0b7a4b","مصري":"#b3261e","يمني":"#7a4bb3","هندي":"#d9731a","سوداني":"#8a5a2b","أردني":"#1f6fb2","فلبيني":"#0e8a95","لبناني":"#4c7a1f"};
+const ORDER = ["سعودي","مصري","يمني","هندي","سوداني","أردني","فلبيني","لبناني"];
+const PLURAL = {"سعودي":"سعوديون","مصري":"مصريون","يمني":"يمنيون","هندي":"هنود","سوداني":"سودانيون","أردني":"أردنيون","فلبيني":"فلبينيون","لبناني":"لبنانيون"};
+
+const nats = [...new Set(DATA.map(d=>d.nat))].sort((a,b)=>{
+  const c = DATA.filter(d=>d.nat===b).length - DATA.filter(d=>d.nat===a).length;
+  if(c) return c; return ORDER.indexOf(a)-ORDER.indexOf(b);
+});
+// Saudi first, then by count
+nats.sort((a,b)=> (a==="سعودي"?-1:b==="سعودي"?1:0));
+const yrs = n => n==null?"":(n===1?"سنة واحدة":n===2?"سنتان":(n<=10?n+" سنوات":n+" سنة"));
+const avg = a => a.length? (a.reduce((s,x)=>s+x,0)/a.length):0;
+
+// KPIs
+(function(){
+  const withExp = DATA.filter(d=>d.exp!=null).map(d=>d.exp);
+  const sa = DATA.filter(d=>d.nat==="سعودي").length;
+  const pg = DATA.filter(d=>d.lvl==="ماجستير"||d.lvl==="دكتوراه").length;
+  const k = [
+    [DATA.length,"إجمالي المدراء"],
+    [nats.length,"عدد الجنسيات"],
+    [Math.round(sa/DATA.length*100)+"%","نسبة السعودة ("+sa+")"],
+    [avg(withExp).toFixed(1)+" سنة","متوسط سنوات الخبرة"],
+    [pg,"حاصلون على ماجستير / دكتوراه"],
+    [DATA.filter(d=>!d.deg).length,"بدون مؤهل مسجل"]
+  ];
+  document.getElementById('kpis').innerHTML = k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  document.getElementById('rootsub').textContent = DATA.length+" مدير — "+nats.length+" جنسيات";
+})();
+
+// chips
+let active = new Set(nats);
+const chips = document.getElementById('chips');
+chips.innerHTML = `<button class="chip on" data-n="*">الكل</button>` + nats.map(n=>`<button class="chip on" data-n="${n}">${n}</button>`).join('');
+chips.onclick = e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  const n = b.dataset.n;
+  if(n==="*"){ active = new Set(nats); }
+  else if(active.size===nats.length){ active = new Set([n]); }
+  else { active.has(n)?active.delete(n):active.add(n); if(!active.size) active=new Set(nats); }
+  chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c.dataset.n==="*" ? active.size===nats.length : active.has(c.dataset.n)));
+  render();
+};
+
+function lvlTag(l){
+  if(!l) return "";
+  const cls = l==="دكتوراه"?"phd":l==="ماجستير"?"ms":"";
+  return `<span class="tag lvl ${cls}">${l}</span>`;
+}
+function sorter(){
+  const s = document.getElementById('sort').value;
+  if(s==="exp") return (a,b)=>(b.exp??-1)-(a.exp??-1);
+  if(s==="join") return (a,b)=>a.join.localeCompare(b.join);
+  return (a,b)=>a.name.localeCompare(b.name,'ar');
+}
+function donut(cnt,c){
+  const pct = cnt/DATA.length*100, r=30, C=2*Math.PI*r, L=C*pct/100;
+  return `<div class="dn"><svg viewBox="0 0 80 80" width="84" height="84">
+      <circle cx="40" cy="40" r="${r}" fill="none" stroke="#e6eaf1" stroke-width="11"/>
+      <circle cx="40" cy="40" r="${r}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="${pct<100?'butt':'round'}"
+        stroke-dasharray="${L} ${C-L}" transform="rotate(-90 40 40)"/>
+      <text x="40" y="45" text-anchor="middle" font-size="15" font-weight="800" fill="${c}">${Math.round(pct)}%</text>
+    </svg>
+    <div class="dt"><b style="color:${c}">${cnt}</b><span>${cnt===1?"مدير":cnt===2?"مديران":cnt<=10?"مدراء":"مديرًا"}</span><small>من إجمالي ${DATA.length}</small></div>
+  </div>`;
+}
+function render(){
+  const q = document.getElementById('q').value.trim();
+  const br = document.getElementById('branches');
+  br.innerHTML = nats.filter(n=>active.has(n)).map(n=>{
+    const c = COLORS[n]||"#334";
+    const list = DATA.filter(d=>d.nat===n).sort(sorter());
+    const ex = list.filter(d=>d.exp!=null).map(d=>d.exp);
+    return `<div class="branch" style="--c:${c}">
+      <div class="nat" style="background:${c}">
+        <div class="nt"><h3>${n}</h3><small>${ex.length?"متوسط الخبرة "+avg(ex).toFixed(1)+" سنة":"—"}</small></div>
+      </div>
+      ${donut(list.length,c)}
+      <div class="list">${list.map(d=>{
+        const hit = q && (d.name+d.title+d.deg+d.certs.join(' ')+d.orig).toLowerCase().includes(q.toLowerCase());
+        return `<div class="emp ${q&&!hit?'hide':''} ${hit?'hl':''}" onclick="show(${d.id})">
+          <div class="t">${d.title}</div>
+          <div class="n">${d.name}</div>
+          ${d.deg?`<div class="q">🎓 <span>${d.deg}</span></div>`:`<div class="q na">لا يوجد مؤهل مسجل</div>`}
+          <div class="tags">
+            ${lvlTag(d.lvl)}
+            ${d.exp!=null?`<span class="tag exp">خبرة ${yrs(d.exp)}</span>`:""}
+            ${d.certs.map(x=>`<span class="tag cert">${x}</span>`).join('')}
+            <span class="tag ten">بالشركة منذ ${d.join.slice(0,4)}</span>
+          </div>
+        </div>`}).join('')}
+      </div></div>`;
+  }).join('');
+}
+function show(id){
+  const d = DATA.find(x=>x.id===id); const c = COLORS[d.nat];
+  const box = document.getElementById('box'); box.style.setProperty('--c',c);
+  const t = d.tenure;
+  box.innerHTML = `<div class="hd"><button class="x" onclick="document.getElementById('modal').classList.remove('on')">×</button>
+    <small>${d.title}</small><h3>${d.name}</h3></div>
+    <div class="bd">
+      <div class="row"><span>الرقم الوظيفي</span><b>${d.id}</b></div>
+      <div class="row"><span>الجنسية</span><b>${d.nat}</b></div>
+      <div class="row"><span>المؤهل الدراسي</span><b>${d.deg||"غير مسجل"}</b></div>
+      <div class="row"><span>الشهادات الأخرى</span><b>${d.certs.length?d.certs.join("، "):"—"}</b></div>
+      <div class="row"><span>الراتب</span><b>${d.sal!=null?Number(d.sal).toLocaleString('en-US')+" ريال":"غير مسجل"}</b></div>
+      <div class="row"><span>سنوات الخبرة</span><b>${d.exp!=null?yrs(d.exp):"غير مسجلة"}</b></div>
+      <div class="row"><span>تاريخ الانضمام</span><b>${d.join}</b></div>
+      <div class="row"><span>مدة الخدمة بالشركة</span><b>${t<1?"أقل من سنة":t.toFixed(1)+" سنة"}</b></div>
+    </div>`;
+  document.getElementById('modal').classList.add('on');
+}
+let scale = 1;
+const chart = document.getElementById('chart');
+function apply(){ chart.style.zoom = scale; }
+function zoom(s){ scale = Math.max(.35, Math.min(1.6, +(scale+s).toFixed(2))); apply(); }
+function fit(){
+  chart.style.zoom = 1;
+  const w = document.getElementById('stage').clientWidth - 48;
+  scale = Math.min(1, w / chart.scrollWidth); apply();
+}
+document.getElementById('q').oninput = render;
+document.getElementById('sort').onchange = render;
+document.addEventListener('keydown',e=>{ if(e.key==="Escape") document.getElementById('modal').classList.remove('on'); });
+render();
+window.addEventListener('load', fit);
+</script>
+</body>
+</html>
